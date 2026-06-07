@@ -18,8 +18,18 @@ class AdCopyVariation(BaseModel):
     call_to_action: str = Field(..., description="Explicit CTA.")
     media_brief: str = Field(..., description="Visual asset suggestion.")
 
+class EnterpriseMetrics(BaseModel):
+    brand_alignment: float = Field(..., description="Score from 0 to 1 representing how well the content aligns with brand values.")
+    conversion_probability: float = Field(..., description="Estimated probability of conversion.")
+    market_fit: float = Field(..., description="Score from 0 to 1 representing market fit.")
+    innovation_score: float = Field(..., description="Score from 0 to 1 representing the innovation level of the copy.")
+
 class LocalAdCampaignPayload(BaseModel):
     competitor_analysis_summary: str = Field(..., description="Summary of local competitor positioning.")
     target_personas: List[TargetPersona] = Field(..., max_items=2)
     psychological_hooks: List[MarketingHook] = Field(..., max_items=3)
     ad_variations: List[AdCopyVariation] = Field(..., max_items=3)
+
+class EnterpriseCampaignPayload(LocalAdCampaignPayload):
+    enterprise_metrics: EnterpriseMetrics
+    executive_summary: str = Field(..., description="A high-level summary for stakeholders.")
